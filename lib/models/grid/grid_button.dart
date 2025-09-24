@@ -34,10 +34,10 @@ class CPGridButton {
   });
 
   Map<String, dynamic> toJson() => {
-        "_elementId": _elementId,
-        "titleVariants": titleVariants,
-        "image": image,
-        "placeholder": placeholder,
+        '_elementId': _elementId,
+        'titleVariants': titleVariants,
+        'image': image,
+        'placeholder': placeholder,
       };
 
   String get uniqueId {

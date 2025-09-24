@@ -1,6 +1,6 @@
 ![Flutter CarPlay](https://raw.githubusercontent.com/oguzhnatly/flutter_carplay/master/previews/banner.png)
 
-# CarPlay with Flutter 🚗
+# CarPlay and Android Auto with Flutter 🚗
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-orange.svg)](https://opensource.org/licenses/MIT)
 ![Pub Version (including pre-releases)](https://img.shields.io/pub/v/flutter_carplay?include_prereleases)
@@ -8,7 +8,9 @@
 ![Dart Pub Multi-Platform](https://badgen.net/pub/flutter-platform/flutter_carplay)
 ![DartPub Dart SDK](https://badgen.net/pub/sdk-version/flutter_carplay)
 
-Flutter Apps now on Apple CarPlay! `flutter_carplay` aims to make it safe to use iPhone apps made with Flutter in the car by integrating with CarPlay. CarPlay takes the things you want to do while driving and puts them on the car's built-in display.
+Flutter Apps now on Apple CarPlay and Android Auto ! `flutter_carplay` aims to make it safe to use apps made with Flutter in the car by integrating with CarPlay and Android Auto. The package takes the things you want to do while driving and puts them on the car's built-in display.
+
+**✨ New in v1.2.0**: Android Auto support with limited list of feature. First step to future improvements.
 
 **✨ New in v1.1.0**: CarPlay apps can now launch automatically without requiring the Flutter app to be opened first, supporting true background launch capabilities.
 
@@ -17,6 +19,15 @@ Flutter Apps now on Apple CarPlay! `flutter_carplay` aims to make it safe to use
 > Your app uses the CarPlay framework to present UI elements to the user. iOS manages the display of UI elements and handles the interface with the car. Your app does not need to manage the layout of UI elements for different screen resolutions, or support different input hardware such as touchscreens, knobs, or touch pads.
 
 It supports **only iOS 14.0+**. For general design guidance, see [Human Interface Guidelines for CarPlay Apps](https://developer.apple.com/design/human-interface-guidelines/carplay/overview/introduction/).
+
+# Summary
+
+- [Overview](#overview)
+  - [Templates](#templates)
+  - [Supports](#supports)
+  - [What's New in latest versions](#whats-new-in-latest-versions)
+  - [Road Map](#road-map)
+  - [Contributing](#contributing)
 
 # Overview
 
@@ -28,10 +39,19 @@ Before you begin CarPlay integration, you must carefully read this section.
 
 ## Templates
 
+### Car Play
+
 CarPlay apps are built from a fixed set of user interface templates that iOS renders on the CarPlay screen. Each CarPlay app category can only use a restricted number of templates. Your app entitlement determines your access to templates.
+
 ![Flutter CarPlay](https://raw.githubusercontent.com/oguzhnatly/flutter_carplay/master/previews/templates.png)
 
+### Android Auto
+
+TODO
+
 ## Supports
+
+### Car Play
 
 `flutter_carplay` currently supports:
 
@@ -46,7 +66,19 @@ CarPlay apps are built from a fixed set of user interface templates that iOS ren
 
 By evaluating this information, you can request for the relevant entitlement from Apple.
 
-## What's New in v1.1.0
+### Android Auto (Limited Support)
+
+- [x] List Template (limited support)
+- [x] Now Playing Template (Automatically handled by Android Auto system)
+
+## What's New in latest versions
+
+### v1.2.0
+
+- **🤖 Android Auto Support**: Initial support for Android Auto with limited
+  features (Thanks to [@EArminjon](https://github.com/EArminjon))
+
+### v1.1.0
 
 - **🚀 Background Launch Support**: CarPlay apps can now start automatically without requiring the Flutter app to be opened first (Thanks to [@vanlooverenkoen](https://github.com/vanlooverenkoen) and [@EArminjon](https://github.com/EArminjon))
 - **🎵 Now Playing Template**: Navigate to the shared instance of the Now Playing Template with `FlutterCarplay.showSharedNowPlaying()`
@@ -60,10 +92,23 @@ Special thanks to [@EArminjon](https://github.com/EArminjon), [@vanlooverenkoen]
 
 Other templates will be supported in the future releases by `flutter_carplay`.
 
-- [ ] Map
-- [ ] Search
+### Car Play
+
+- [ ] Map Template
+- [ ] Search Template
 - [ ] Voice Control & "Hey Siri" for hands-free voice activation
-- [ ] Contact
+- [ ] Contact Template
+
+### Android Auto
+- [ ] Grid Template
+- [ ] Alert Template
+- [ ] Action Sheet Template
+- [ ] Information Template
+- [ ] Point of Interest Template
+- [ ] Map Template
+- [ ] Search Template
+- [ ] Voice Control & "Hey Google" for hands-free voice activation
+- [ ] Contact Template
 
 ## Contributing
 
@@ -139,7 +184,7 @@ let flutterEngine = FlutterEngine(name: "SharedEngine", project: nil, allowHeadl
 override func application( _ application: UIApplication,
                         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
 +  flutterEngine.run()
-*  GeneratedPluginRegistrant.register(with: flutterEngine)
++  GeneratedPluginRegistrant.register(with: flutterEngine)
    return super.application(application, didFinishLaunchingWithOptions: launchOptions)
 }
 }
@@ -268,12 +313,12 @@ You can detect connection changes, such as when CarPlay is connected to iPhone, 
 /// Add the listener
 _flutterCarplay.addListenerOnConnectionChange(onCarplayConnectionChange);
 
-void onCarplayConnectionChange(CPConnectionStatusTypes status) {
+void onCarplayConnectionChange(ConnectionStatusTypes status) {
   // Do things when carplay connection status is:
-  // - CPConnectionStatusTypes.connected
-  // - CPConnectionStatusTypes.background
-  // - CPConnectionStatusTypes.disconnected
-  // - CPConnectionStatusTypes.unknown
+  // - ConnectionStatusTypes.connected
+  // - ConnectionStatusTypes.background
+  // - ConnectionStatusTypes.disconnected
+  // - ConnectionStatusTypes.unknown
 }
 
 /// Remove the listener
@@ -364,7 +409,7 @@ FlutterCarplay.showSharedNowPlaying(animated: true);
 
 ### **CarPlay.connectionStatus**
 
-Getter for current CarPlay connection status. It will return one of **CPConnectionStatusTypes** as String.
+Getter for current CarPlay connection status. It will return one of **ConnectionStatusTypes** as String.
 
 ```dart
 FlutterCarplay.connectionStatus
