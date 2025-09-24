@@ -19,6 +19,10 @@ class CPGridButton {
   /// uses the first image in the animation sequence.**
   final String image;
 
+  /// Placeholder image asset path in pubspec.yaml file.
+  /// For example: images/flutter_logo.png
+  final String? placeholder;
+
   /// Fired after the user taps the button.
   final Function() onPress;
 
@@ -26,12 +30,14 @@ class CPGridButton {
     required this.titleVariants,
     required this.image,
     required this.onPress,
+    this.placeholder,
   });
 
   Map<String, dynamic> toJson() => {
         "_elementId": _elementId,
         "titleVariants": titleVariants,
         "image": image,
+        "placeholder": placeholder,
       };
 
   String get uniqueId {

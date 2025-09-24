@@ -22,6 +22,10 @@ class CPListItem {
   /// For example: images/flutter_logo.png
   String? image;
 
+  /// Placeholder image asset path in pubspec.yaml file.
+  /// For example: images/flutter_logo.png
+  String? placeholder;
+
   /// Playback progress status for the content that the list item represents.
   double? playbackProgress;
 
@@ -44,6 +48,7 @@ class CPListItem {
     this.detailText,
     this.onPress,
     this.image,
+    this.placeholder,
     this.playbackProgress,
     this.isPlaying,
     this.playingIndicatorLocation,
@@ -56,6 +61,7 @@ class CPListItem {
         "detailText": detailText,
         "onPress": onPress != null ? true : false,
         "image": image,
+        "placeholder": placeholder,
         "playbackProgress": playbackProgress,
         "isPlaying": isPlaying,
         "playingIndicatorLocation": CPEnumUtils.stringFromEnum(

@@ -16,6 +16,7 @@ class FCPListItem {
   private var isOnPressListenerActive: Bool = false
   private var completeHandler: (() -> Void)?
   private var image: String?
+  private var placeholder: String?
   private var playbackProgress: CGFloat?
   private var isPlaying: Bool?
   private var playingIndicatorLocation: CPListItemPlayingIndicatorLocation?
@@ -27,10 +28,17 @@ class FCPListItem {
     self.detailText = obj["detailText"] as? String
     self.isOnPressListenerActive = obj["onPress"] as? Bool ?? false
     self.image = obj["image"] as? String
+    self.placeholder = obj["placeholder"] as? String
     self.playbackProgress = obj["playbackProgress"] as? CGFloat
     self.isPlaying = obj["isPlaying"] as? Bool
     self.setPlayingIndicatorLocation(fromString: obj["playingIndicatorLocation"] as? String)
     self.setAccessoryType(fromString: obj["accessoryType"] as? String)
+  }
+
+  var uiImage: UIImage? {
+    UIImage.from(correctSource: self.image)
+      ?? UIImage.from(correctSource: self.placeholder)
+      ?? UIImage(systemName: "questionmark")
   }
   
   var get: CPListItem {
@@ -46,15 +54,14 @@ class FCPListItem {
         complete()
       }
     }
-    if image != nil {
+    if let image = self.uiImage {
       UIGraphicsBeginImageContext(CGSize.init(width: 100, height: 100))
       let emptyImage = UIGraphicsGetImageFromCurrentImageContext()
       UIGraphicsEndImageContext()
       listItem.setImage(emptyImage)
       DispatchQueue.global(qos: .background).async {
-        let uiImage = UIImage().fromCorrectSource(name: self.image!)
         DispatchQueue.main.async {
-            listItem.setImage(uiImage)
+            listItem.setImage(image)
         }
       }
     }
@@ -93,8 +100,8 @@ class FCPListItem {
     }
     if image != nil {
       DispatchQueue.global(qos: .background).async {
-        let uiImage = UIImage().fromCorrectSource(name: image!)
         DispatchQueue.main.async {
+          let uiImage = UIImage.from(correctSource: image)
           self._super?.setImage(uiImage)
         }
       }
